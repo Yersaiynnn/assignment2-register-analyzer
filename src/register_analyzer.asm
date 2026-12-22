@@ -10,6 +10,9 @@ section .data
     byte_data db 0x3A
     word_data dw 0x1234
     numbers dq 10, 20, 30, 40, 50
+    ; Stage 4 - Bitwise Operations
+    bit_a db 0x3C
+    bit_b db 0x0F
 
 section .bss
     direct_result    resq 1
@@ -21,7 +24,14 @@ section .bss
     ; Stage 3 - Processor Flags
     zero_result     resq 1
     borrow_result   resw 1
-    overflow_result resb 1  
+    overflow_result resb 1 
+
+    ; Stage 4 - Bitwise Results
+    and_result resb 1
+    or_result  resb 1
+    xor_result resb 1
+    not_result resb 1
+ 
     section .text
     global main
 
@@ -99,8 +109,31 @@ main:
     mov al, 127
     add al, 1
     mov [rel overflow_result], al
+    
+    ; =================================
+    ; STAGE 4 - BITWISE OPERATIONS
+    ; =================================
 
+    ; Part A - AND
+    mov al, [rel bit_a]
+    and al, [rel bit_b]
+    mov [rel and_result], al
 
+    ; Part B - OR
+    mov al, [rel bit_a]
+    or al, [rel bit_b]
+    mov [rel or_result], al
+
+    ; Part C - XOR
+    mov al, [rel bit_a]
+    xor al, [rel bit_b]
+    mov [rel xor_result], al
+
+    ; Part D - NOT
+    mov al, [rel bit_a]
+    not al
+    mov [rel not_result], al
+    
     ;Program Termination 
     xor eax, eax
     
