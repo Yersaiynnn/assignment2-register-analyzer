@@ -234,6 +234,46 @@ The experiments were inspected using the SASM debugger. Breakpoints were placed 
 
 ## E. Bitwise Operations
 
+Bitwise operations work directly with individual bits of binary values. This program demonstrates four operations using 8-bit registers (`AL`).
+
+The initial operands are:
+
+- `bit_a = 0x3C` = `00111100`
+- `bit_b = 0x0F` = `00001111`
+
+### Operations and Results
+
+| Operation | Operand A | Operand B | Result |
+|---|---|---|---|
+| AND | 0x3C | 0x0F | 0x0C |
+| OR | 0x3C | 0x0F | 0x3F |
+| XOR | 0x3C | 0x0F | 0x33 |
+| NOT | 0x3C | — | 0xC3 |
+
+### Binary Representation
+
+| Operation | Binary Result |
+|---|---|
+| AND | `00001100` |
+| OR | `00111111` |
+| XOR | `00110011` |
+| NOT | `11000011` |
+
+AND sets a bit to 1 only when both corresponding bits are 1. OR sets a bit to 1 when at least one corresponding bit is 1. XOR sets a bit to 1 when the corresponding bits are different. NOT inverts every bit of its operand.
+
+All four results are stored in separate memory variables and verified using the SASM debugger.
+
+### Screenshots
+
+**Bitwise Operations Code**
+
+![Bitwise code](docs/screenshots/10-bitwise-code.png)
+
+**Bitwise Operation Results**
+
+![Bitwise results](docs/screenshots/11-bitwise-results.png)
+
+
 ## F. Instructions to Compile and Run
 
 ## G. Reflection
