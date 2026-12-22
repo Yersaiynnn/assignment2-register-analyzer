@@ -188,6 +188,11 @@ The offset depends on the size of each array element.
 
 The program stores the retrieved values in separate memory variables. The debugger is used to verify that the values match the expected array elements.
 
+### Screenshots
+
+![Addressing Modes Code](docs/screenshots/05-addressing-code.png)
+
+![Addressing Modes Results](docs/screenshots/06-addressing-results.png)
 
 ## D. Processor Flags
 
@@ -291,8 +296,6 @@ All four results are stored in separate memory variables and verified using the 
 
 The program demonstrates register operations, addressing modes, processor flags, and bitwise operations.
 
-
-## G. Reflection
 
 ## G. Reflection
 
