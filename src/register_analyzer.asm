@@ -18,8 +18,12 @@ section .bss
     second_element   resq 1
     third_element    resq 1
     fifth_element    resq 1
-section .text
-global main
+    ; Stage 3 - Processor Flags
+    zero_result     resq 1
+    borrow_result   resw 1
+    overflow_result resb 1  
+    section .text
+    global main
 
 main:
     push rbp
@@ -75,6 +79,27 @@ main:
 
     mov rax, [rbx + 32]
     mov [rel fifth_element], rax
+
+    ; =================================
+    ; STAGE 3 - PROCESSOR FLAGS
+    ; =================================
+
+    ; Part A - Zero Flag (ZF)
+    mov rax, 25
+    sub rax, 25
+    mov [rel zero_result], rax
+
+    ; Part B and C - Carry Flag (CF)
+    ; and Sign Flag (SF)
+    mov ax, 3
+    sub ax, 5
+    mov [rel borrow_result], ax
+
+    ; Part D - Overflow Flag (OF)
+    mov al, 127
+    add al, 1
+    mov [rel overflow_result], al
+
 
     ;Program Termination 
     xor eax, eax
