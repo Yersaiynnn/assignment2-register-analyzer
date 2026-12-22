@@ -276,4 +276,26 @@ All four results are stored in separate memory variables and verified using the 
 
 ## F. Instructions to Compile and Run
 
+### Requirements
+- Ubuntu 24.04 LTS (WSL2)
+- NASM assembler
+- GCC
+- SASM IDE
+
+### Running the Program
+1. Open the project in SASM.
+2. Open `src/register_analyzer.asm`.
+3. Select the appropriate x86-64 architecture and NASM assembler settings.
+4. Assemble and run the program.
+5. Use the debugger to inspect register values, memory contents, and processor flags.
+
+The program demonstrates register operations, addressing modes, processor flags, and bitwise operations.
+
+
 ## G. Reflection
+
+## G. Reflection
+
+During this assignment, I learned how general-purpose registers work and how different register sizes are related. I also practiced several addressing modes, including direct, indirect, and indexed addressing. Working with processor flags helped me understand how arithmetic operations affect the CPU status flags, while bitwise operations demonstrated how individual bits can be manipulated.
+
+One of the main challenges was verifying the results using the debugger and understanding how values are stored in memory. I used SASM and GDB to inspect registers, memory variables, and processor flags. This assignment improved my understanding of x86-64 assembly language and helped me become more familiar with low-level program execution.
