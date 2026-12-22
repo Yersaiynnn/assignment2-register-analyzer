@@ -106,7 +106,7 @@ Segment registers were studied conceptually and were not modified.
 ### Register Experiment
 
 ![Register values before and after modifications](docs/screenshots/03-register-before.png)
-![Register values after modifications](docs/screenshots/03-register-after.png)
+![Register values after modifications](docs/screenshots/04-register-after.png)
 
 ## C. Addressing Modes
 
@@ -190,6 +190,47 @@ The program stores the retrieved values in separate memory variables. The debugg
 
 
 ## D. Processor Flags
+
+The RFLAGS register stores status flags that describe the results of processor operations. This assignment focuses on four flags:
+
+- **ZF (Zero Flag):** Set to 1 when an operation produces zero.
+- **CF (Carry Flag):** Indicates an unsigned carry or borrow.
+- **SF (Sign Flag):** Represents the most significant bit of the result.
+- **OF (Overflow Flag):** Indicates signed arithmetic overflow.
+
+### 1. Flag Experiments
+
+Three arithmetic experiments were implemented using NASM instructions.
+
+| Operation | Result | ZF | CF | SF | OF |
+|---|---:|---:|---:|---:|---:|
+| 25 - 25 | 0 | 1 | 0 | 0 | 0 |
+| 3 - 5 (16-bit) | 0xFFFE | 0 | 1 | 1 | 0 |
+| 127 + 1 (8-bit) | 0x80 | 0 | 0 | 1 | 1 |
+
+### 2. Analysis
+
+In the first experiment, subtracting 25 from 25 produces zero, so the Zero Flag is set.
+
+In the second experiment, subtracting 5 from 3 produces a borrow in unsigned arithmetic. Therefore, CF is set. The most significant bit of the 16-bit result is also 1, so SF is set.
+
+In the third experiment, adding 1 to the maximum positive signed 8-bit value (127) produces 0x80. This causes signed overflow, setting OF. The most significant bit is also 1, setting SF.
+
+Unsigned carry and signed overflow describe different conditions: CF indicates an unsigned carry or borrow, while OF indicates that a signed result cannot be represented in the available number of bits.
+
+### 3. Debugger Verification
+
+The experiments were inspected using the SASM debugger. Breakpoints were placed immediately after each arithmetic operation to observe the resulting registers and RFLAGS.
+
+**Screenshots:**
+
+![Zero Flag](docs/screenshots/07-zero-flag.png)
+
+![Carry and Sign Flags](docs/screenshots/08-carry-sign-flags.png)
+
+![Overflow Flag](docs/screenshots/09-overflow-flag.png)
+
+
 
 ## E. Bitwise Operations
 
